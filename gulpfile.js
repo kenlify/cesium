@@ -489,7 +489,7 @@ export function buildCesiumMinified() {
     development: false,
     minify: true,
     removePragmas: true,
-    node: false,
+    node: true, // Cần CommonJS bundle cho Jest và Node.js
     sourcemap: false,
   });
 }

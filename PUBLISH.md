@@ -21,6 +21,7 @@ npm run build-package
 ```
 
 Lệnh này sẽ:
+
 - Build website release (tạo `Build/CesiumUnminified`)
 - Build minified Cesium (tạo `Build/Cesium`)
 - Build apps (CesiumViewer và Sandcastle)
@@ -28,6 +29,7 @@ Lệnh này sẽ:
 ## Bước 3: Kiểm tra Files sẽ được Publish
 
 Package sẽ bao gồm các file/folder sau (theo `.npmignore`):
+
 - `Source/` - Source code
 - `Build/Cesium/` - Minified build
 - `Build/CesiumUnminified/` - Unminified build
@@ -36,6 +38,7 @@ Package sẽ bao gồm các file/folder sau (theo `.npmignore`):
 - `README.md`, `LICENSE.md`, `CHANGES.md`
 
 Các file/folder **KHÔNG** được include:
+
 - `Apps/`, `Specs/`, `Documentation/`
 - `Build/Apps`, `Build/Sandcastle`, `Build/Documentation`
 - `scripts/`, `Tools/`, `ThirdParty/`
@@ -43,7 +46,7 @@ Các file/folder **KHÔNG** được include:
 
 ## Bước 4: Đăng nhập NPM
 
-### Nếu publish lên npm public registry:
+### Nếu publish lên npm public registry
 
 ```bash
 npm login
@@ -51,7 +54,7 @@ npm login
 
 Nhập username, password và email của bạn.
 
-### Nếu publish lên private registry hoặc scope:
+### Nếu publish lên private registry hoặc scope
 
 ```bash
 npm login --registry=https://your-registry-url.com
@@ -59,7 +62,7 @@ npm login --registry=https://your-registry-url.com
 
 Hoặc cấu hình trong `.npmrc`:
 
-```
+```text
 @your-scope:registry=https://your-registry-url.com
 ```
 
@@ -81,13 +84,13 @@ File `.tgz` sẽ được tạo trong thư mục hiện tại. Bạn có thể g
 
 ## Bước 6: Publish Package
 
-### Publish lần đầu (public):
+### Publish lần đầu (public)
 
 ```bash
 npm publish --access public
 ```
 
-### Publish với scope (private hoặc public):
+### Publish với scope (private hoặc public)
 
 ```bash
 npm publish --access public
@@ -95,7 +98,7 @@ npm publish --access public
 npm publish --access restricted  # cho private packages
 ```
 
-### Publish với tag cụ thể:
+### Publish với tag cụ thể
 
 ```bash
 npm publish --tag beta
@@ -120,11 +123,11 @@ Sử dụng trong code:
 
 ```javascript
 // ES6 Modules
-import { Viewer } from '@your-username/cesium';
-import '@your-username/cesium/Build/Cesium/Widgets/widgets.css';
+import { Viewer } from "@your-username/cesium";
+import "@your-username/cesium/Build/Cesium/Widgets/widgets.css";
 
 // CommonJS
-const cesium = require('@your-username/cesium');
+const cesium = require("@your-username/cesium");
 ```
 
 ## Lưu ý quan trọng
@@ -144,14 +147,16 @@ const cesium = require('@your-username/cesium');
 ## Troubleshooting
 
 ### Lỗi: Package name đã tồn tại
+
 - Đổi tên package trong `package.json`
 - Hoặc sử dụng scope: `@your-username/cesium`
 
 ### Lỗi: Missing dependencies
+
 - Đảm bảo `@cesium/engine` và `@cesium/widgets` đã được publish
 - Hoặc cài đặt từ local/private registry
 
 ### Lỗi: Build files không tồn tại
+
 - Chạy `npm run build-package` trước khi publish
 - Kiểm tra `Build/Cesium` và `Build/CesiumUnminified` có tồn tại không
-
