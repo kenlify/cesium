@@ -367,14 +367,17 @@ export async function prepare() {
     );
   } else {
     // Sử dụng zip-web-worker.js làm thay thế nếu z-worker-pako.js không tồn tại
-    const zipWebWorkerPath = "node_modules/@zip.js/zip.js/dist/zip-web-worker.js";
+    const zipWebWorkerPath =
+      "node_modules/@zip.js/zip.js/dist/zip-web-worker.js";
     if (existsSync(zipWebWorkerPath)) {
       copyFileSync(
         zipWebWorkerPath,
         "packages/engine/Source/ThirdParty/Workers/z-worker-pako.js",
       );
     } else {
-      console.warn("Cảnh báo: Không tìm thấy z-worker-pako.js hoặc zip-web-worker.js. File này có thể cần thiết cho KML/KMZ.");
+      console.warn(
+        "Cảnh báo: Không tìm thấy z-worker-pako.js hoặc zip-web-worker.js. File này có thể cần thiết cho KML/KMZ.",
+      );
     }
   }
 
@@ -1173,8 +1176,9 @@ function generateTypeScriptDefinitions(
   importModules,
 ) {
   // Run JSDoc with tsd-jsdoc to generate an initial definition file.
+  // Suppress JSDoc warnings (they don't affect the output)
   execSync(`npx jsdoc --configure ${configurationPath}`, {
-    stdio: `inherit`,
+    stdio: `pipe`, // Changed from 'inherit' to suppress warnings
   });
 
   let source = readFileSync(definitionsPath).toString();
@@ -1342,8 +1346,9 @@ function processEngineSource(definitionsPath, source) {
 
 function createTypeScriptDefinitions() {
   // Run jsdoc with tsd-jsdoc to generate an initial Cesium.d.ts file.
+  // Suppress JSDoc warnings (they don't affect the output)
   execSync("npx jsdoc --configure Tools/jsdoc/ts-conf.json", {
-    stdio: "inherit",
+    stdio: "pipe", // Changed from 'inherit' to suppress warnings
   });
 
   let source = readFileSync("Source/Cesium.d.ts").toString();
@@ -1460,7 +1465,9 @@ function createTypeScriptDefinitions() {
 
   // Wrap the source to actually be inside of a declared cesium module
   // and add any workaround and private utility types.
-  source = `declare module "cesium" {
+  // Sử dụng package name từ package.json thay vì hardcode "cesium"
+  const moduleName = packageJson.name || "cesium";
+  source = `declare module "${moduleName}" {
 ${source}
 }
 

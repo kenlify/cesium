@@ -37,6 +37,8 @@ function getModifier(event) {
     return KeyboardEventModifier.CTRL;
   } else if (event.altKey) {
     return KeyboardEventModifier.ALT;
+  } else if (event.metaKey) {
+    return KeyboardEventModifier.META;
   }
 
   return undefined;

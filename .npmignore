@@ -17,6 +17,7 @@
 /Build/Documentation
 /Build/Sandcastle
 /Build/Specs
+/Build/CesiumUnminified
 /Cesium-*.zip
 /cesium-engine-*.tgz
 /cesium-widgets-*.tgz
